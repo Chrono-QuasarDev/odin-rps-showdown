@@ -1,36 +1,38 @@
-// Logic for the computer to select a choice. Since math.Random genarates numbers from 0-1, we use that to let the computer genenate its choices.
-function getComputerChoice() {
-  const random = Math.random();
+const playerMove = document.querySelectorAll('.player-move'); // This gets the node from the DOM for us to use.
 
-// Here, if the computer generates a number between 0 and one-third(including one-third) then it means the computer chose Rock.
-  if (random > 0 && random <= 1/3) {
-    return 'rock';
-  } else if (random > 1/3 && random <= 2/3) { // If it genarates a number between one-third and two-third then it means the computer chose Paper.
-    return 'paper';
-  } else if (random > 2/3 && random <= 1) { // Whereas if, it generates a number between two-third and 1 then the computer chose Scissors.
-    return 'scissors';
+// querySelectorAll will create an array of the DOM nodes we selected and assigned to the playerMove variable. With that we use forEach array method to add an event listener to every button. The event listener then outputs the content of the button clicked.
+playerMove.forEach((button) => {
+  button.addEventListener("click", (event) => {
+    playGame()
+  });
+});
+
+// Now that we have the players choice lets make the computers choice.
+
+function getcomputerChoice() {
+  const computerMove = Math.random();
+
+  let choice;
+  if (computerMove >= 0 && computerMove <= 1/3) {
+    choice = 'Rock';
+  } else if (computerMove > 1/3 && computerMove <= 2/3) {
+    choice = 'Paper';
+  } else if (computerMove > 2/3 && computerMove <= 1) {
+    choice = 'Scissors';
   }
-}
 
-function getHumanChoice() {
-  let choice = prompt('Choose Rock, Paper, or Scissors:').toLowerCase(); // It takes an input form the user.
   return choice;
 }
 
-//Logic for a single round.
-// This place is important so pay attention. We create a function 'playRound' and give it the humanChoice and computerChoice parameters.
-function playRound(humanChoice, computerChoice) {
-  const human = humanChoice.toLowerCase();
-  const computer = computerChoice.toLowerCase();
-
+function decideResult(human, computer) {
   if (human === computer) {
     return "tie";
   }
 
   if (
-    (human === "rock" && computer === "scissors") ||
-    (human === "paper" && computer === "rock") ||
-    (human === "scissors" && computer === "paper")
+    (human === "Rock" && computer === "Scissors") ||
+    (human === "Paper" && computer === "Rock") ||
+    (human === "Scissors" && computer === "Paper")
   ) {
     return `win`;
   } else {
@@ -38,44 +40,25 @@ function playRound(humanChoice, computerChoice) {
   }
 }
 
-alert("Welcome to Rock, Paper, Scissors!\nYou will play 5 rounds against the computer.\nCheck in the console to see your results after each round.");
 
 function playGame() {
-
-  // These variables will store the game scores.
   let humanScore = 0;
   let computerScore = 0;
 
-  for (let round = 0; round <= 5; round++) {
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
-    let result = playRound(humanSelection, computerSelection);
+  const playerChoice = event.target.textContent;
+  const computerChoice = getcomputerChoice();
 
-    console.log(`Round ${round}`);
-    console.log(`You chose: ${humanSelection}`);
-    console.log(`Computer chose: ${computerSelection}`);
+  console.log(`Player choice: ${playerChoice}`);
+  console.log(`Computer choice: ${computerChoice}`);
 
-    if (result === "win") {
-      humanScore++
-      console.log("You win this round");
-    } else if (result === "lose") {
-      computerScore++
-      console.log("You lost this round");
-    } else {
-      console.log("This round is a tie");
-    }
+  let result = decideResult(playerChoice, computerChoice);
+  console.log(result);
 
-    console.log(`Score: ${humanScore} : ${computerScore}`);
-
-    if (humanScore > computerScore) {
-      console.log("🎉 You are the winner of the game!");
-    } else if (computerScore > humanScore) {
-      console.log("💻 Computer wins the game!");
-    } else {
-      console.log("🤝 It's an overall tie!");
-    }
+  if (result === "win") {
+    humanScore++;
+  } else if (result === "lose") {
+    computerScore++;
   }
-}
 
-console.log("Welcome once again to Rock, Paper, Scissors!");
-console.log("Type `playgame()` in the console to start the game");
+  console.log(`Score: ${humanScore} : ${computerScore}`);
+}
