@@ -1,5 +1,19 @@
 const playerMove = document.querySelectorAll('.player-move'); // This gets the node from the DOM for us to use.
 
+const resultOnPage = document.querySelector("#displayResultOnPage");
+resultOnPage.style.cssText = "border: 2px solid black; padding: 0.5rem; margin-block: 1rem;";
+resultOnPage.style.background = "pink";
+
+const displayPlayerChoice = document.createElement("p");
+
+const displayComputerChoice = document.createElement("p");
+
+const displayResult = document.createElement("p");
+
+const displayScore = document.createElement("p");
+
+const overallChampion = document.createElement("p");
+
 let humanScore = 0;
 let computerScore = 0;
 let roundsPlayed = 0;
@@ -10,8 +24,11 @@ playerMove.forEach((button) => {
     const playerChoice = event.target.textContent;
     const computerChoice = getcomputerChoice();
 
-    console.log(`Player choice: ${playerChoice}`);
-    console.log(`Computer choice: ${computerChoice}`);
+    displayPlayerChoice.textContent = `Player choice: ${playerChoice}`;
+    displayComputerChoice.textContent = `Computer choice: ${computerChoice}`;
+
+    resultOnPage.appendChild(displayPlayerChoice);
+    resultOnPage.appendChild(displayComputerChoice);
 
     let result = decideResult(playerChoice, computerChoice);
 
@@ -23,13 +40,11 @@ playerMove.forEach((button) => {
 
     roundsPlayed++
 
-    // if (roundsPlayed >= maxPlayed) {
-    //   console.log("Game over! Please reset to play again.");
-    //   return;
-    // }
+    displayResult.textContent = `Round ${roundsPlayed}: \n Player chose ${playerChoice}, Computer chose ${computerChoice}. \n Result: ${result}.`;
+    displayScore.textContent = `Current Score: Human ${humanScore} - Computer ${computerScore}`;
 
-    console.log(`Round ${roundsPlayed}: \n Player chose ${playerChoice}, Computer chose ${computerChoice}. \n Result: ${result}.`);
-    console.log(`Current Score: Human ${humanScore} - Computer ${computerScore}`);
+    resultOnPage.appendChild(displayResult);
+    resultOnPage.appendChild(displayScore);
 
     if (roundsPlayed === maxPlayed) {
       logFinalWinner(humanScore, computerScore);
@@ -73,10 +88,11 @@ function decideResult(human, computer) {
 
 function logFinalWinner(humanScore, computerScore) {
   if (humanScore > computerScore) {
-    console.log("FINAL RESULT: 🎉 You are the winner of the game");
+    overallChampion.textContent = "FINAL RESULT: 🎉 You are the winner of the game";
   } else if (humanScore < computerScore) {
-    console.log("FINAL RESULT: 💻 Computer wins the game!")
+    overallChampion.textContent = "FINAL RESULT: 💻 Computer wins the game!";
   } else {
-    console.log("🤝 It's an overall tie!");
+    overallChampion.textContent = "🤝 It's an overall tie!";
   }
+  return resultOnPage.appendChild(overallChampion);
 }
