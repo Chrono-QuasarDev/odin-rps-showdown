@@ -1,9 +1,39 @@
 const playerMove = document.querySelectorAll('.player-move'); // This gets the node from the DOM for us to use.
 
-// querySelectorAll will create an array of the DOM nodes we selected and assigned to the playerMove variable. With that we use forEach array method to add an event listener to every button. The event listener then outputs the content of the button clicked.
+let humanScore = 0;
+let computerScore = 0;
+let roundsPlayed = 0;
+let maxPlayed = 5;
+
 playerMove.forEach((button) => {
-  button.addEventListener("click", (event) => {
-    playGame()
+  button.addEventListener("click", (event) => {      
+    const playerChoice = event.target.textContent;
+    const computerChoice = getcomputerChoice();
+
+    console.log(`Player choice: ${playerChoice}`);
+    console.log(`Computer choice: ${computerChoice}`);
+
+    let result = decideResult(playerChoice, computerChoice);
+
+    if (result === "win") {
+      humanScore++;
+    } else if (result === "lose") {
+      computerScore++;
+    } 
+
+    roundsPlayed++
+
+    // if (roundsPlayed >= maxPlayed) {
+    //   console.log("Game over! Please reset to play again.");
+    //   return;
+    // }
+
+    console.log(`Round ${roundsPlayed}: \n Player chose ${playerChoice}, Computer chose ${computerChoice}. \n Result: ${result}.`);
+    console.log(`Current Score: Human ${humanScore} - Computer ${computerScore}`);
+
+    if (roundsPlayed === maxPlayed) {
+      logFinalWinner(humanScore, computerScore);
+    }
   });
 });
 
@@ -41,24 +71,12 @@ function decideResult(human, computer) {
 }
 
 
-function playGame() {
-  let humanScore = 0;
-  let computerScore = 0;
-
-  const playerChoice = event.target.textContent;
-  const computerChoice = getcomputerChoice();
-
-  console.log(`Player choice: ${playerChoice}`);
-  console.log(`Computer choice: ${computerChoice}`);
-
-  let result = decideResult(playerChoice, computerChoice);
-  console.log(result);
-
-  if (result === "win") {
-    humanScore++;
-  } else if (result === "lose") {
-    computerScore++;
+function logFinalWinner(humanScore, computerScore) {
+  if (humanScore > computerScore) {
+    console.log("FINAL RESULT: 🎉 You are the winner of the game");
+  } else if (humanScore < computerScore) {
+    console.log("FINAL RESULT: 💻 Computer wins the game!")
+  } else {
+    console.log("🤝 It's an overall tie!");
   }
-
-  console.log(`Score: ${humanScore} : ${computerScore}`);
 }
