@@ -5,13 +5,9 @@ resultOnPage.style.cssText = "border: 2px solid black; padding: 0.5rem; margin-b
 resultOnPage.style.background = "pink";
 
 const displayPlayerChoice = document.createElement("p");
-
 const displayComputerChoice = document.createElement("p");
-
 const displayResult = document.createElement("p");
-
 const displayScore = document.createElement("p");
-
 const overallChampion = document.createElement("p");
 
 let humanScore = 0;
